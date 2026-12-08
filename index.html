@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quant Playground</title>
+<meta name="description" content="Interactive options pricing, Monte Carlo simulation and limit order book demos, built with plain HTML, CSS and JavaScript.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Quant Playground</h1>
+    <p class="sub">Options pricing, Monte Carlo simulation and a limit order book, running live in your browser.</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="pricer" role="tab">Options pricer</button>
+    <button class="tab" data-tab="mc" role="tab">Monte Carlo</button>
+    <button class="tab" data-tab="book" role="tab">Order book</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel params" id="params">
+    <h2>Option parameters</h2>
+    <label>Type
+      <select id="type"><option value="call">Call</option><option value="put">Put</option></select>
+    </label>
+    <label>Spot price S <input id="S" type="number" value="100" step="1" min="1"></label>
+    <label>Strike K <input id="K" type="number" value="100" step="1" min="1"></label>
+    <label>Time to expiry T (years) <input id="T" type="number" value="1" step="0.05" min="0.01"></label>
+    <label>Risk-free rate r (%) <input id="r" type="number" value="5" step="0.25"></label>
+    <label>Volatility &sigma; (%) <input id="sig" type="number" value="20" step="1" min="1"></label>
+    <p class="hint">Used by the pricer and Monte Carlo tabs.</p>
+  </aside>
+
+  <section class="content">
+    <!-- Options pricer -->
+    <div class="view active" id="view-pricer">
+      <div class="cards" id="greeks"></div>
+      <div class="panel">
+        <h2>Option value vs spot</h2>
+        <canvas id="ch-value" class="chart"></canvas>
+        <div class="legend"><span class="sw" style="background:#5eead4"></span>Value today <span class="sw dash"></span>Payoff at expiry</div>
+      </div>
+      <div class="panel">
+        <div class="row-h"><h2>Greek vs spot</h2>
+          <select id="greek-pick"><option value="delta">Delta</option><option value="gamma">Gamma</option><option value="vega">Vega</option><option value="theta">Theta</option></select>
+        </div>
+        <canvas id="ch-greek" class="chart short"></canvas>
+      </div>
+    </div>
+
+    <!-- Monte Carlo -->
+    <div class="view" id="view-mc">
+      <div class="panel controls">
+        <label>Simulations <input id="N" type="range" min="2" max="5" step="0.1" value="4"><output id="N-out">10,000</output></label>
+        <label>Seed <input id="seed" type="number" value="42" min="1"></label>
+        <label class="check"><input id="anti" type="checkbox"> Antithetic variates</label>
+        <button id="run" class="btn">Run simulation</button>
+      </div>
+      <div class="cards" id="mc-cards"></div>
+      <div class="panel">
+        <h2>Sample price paths (geometric Brownian motion)</h2>
+        <canvas id="ch-paths" class="chart"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Convergence of the Monte Carlo estimate</h2>
+        <canvas id="ch-conv" class="chart"></canvas>
+        <div class="legend"><span class="sw" style="background:#5eead4"></span>MC estimate <span class="sw band"></span>95% interval <span class="sw dash amber"></span>Black-Scholes</div>
+      </div>
+    </div>
+
+    <!-- Order book -->
+    <div class="view" id="view-book">
+      <div class="panel controls">
+        <label>Side <select id="o-side"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <label>Price <input id="o-price" type="number" step="0.1" placeholder="blank = market"></label>
+        <label>Quantity <input id="o-qty" type="number" value="10" min="1"></label>
+        <button id="o-place" class="btn">Place order</button>
+        <button id="o-flow" class="btn ghost">+20 random orders</button>
+        <button id="o-reset" class="btn ghost">Reset</button>
+      </div>
+      <div class="cards" id="book-cards"></div>
+      <div class="panel">
+        <h2>Market depth</h2>
+        <canvas id="ch-depth" class="chart"></canvas>
+      </div>
+      <div class="two">
+        <div class="panel"><h2>Book (price-time priority)</h2><table id="tbl-book"></table></div>
+        <div class="panel"><h2>Recent trades</h2><table id="tbl-trades"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Built with plain HTML, CSS and JavaScript. Black-Scholes assumes no dividends and constant volatility. For learning, not trading advice.</footer>
+
+<script src="math.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
