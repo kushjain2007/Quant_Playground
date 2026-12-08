@@ -1,0 +1,15 @@
+const assert=require('assert');
+const m=require('./math.js');
+const near=(a,b,t)=>assert(Math.abs(a-b)<t,a+' vs '+b);
+const c=m.bs(100,100,1,0.05,0.2,'call'),p=m.bs(100,100,1,0.05,0.2,'put');
+near(c.price,10.4506,1e-3);near(p.price,5.5735,1e-3);
+near(c.price-p.price,100-100*Math.exp(-0.05),1e-6);
+const P={S:100,K:100,T:1,r:0.05,s:0.2,type:'call'};
+const r=m.runMC(P,200000,42,true);
+assert(Math.abs(r.price-c.price)<4*r.se);
+const ob=new m.OrderBook();
+ob.add('sell',101,10);ob.add('sell',100,5);ob.add('buy',99,8);
+const o=ob.add('buy',101,12);
+assert.strictEqual(o.qty,0);
+assert.deepStrictEqual(ob.trades.map(t=>[t.price,t.qty]),[[100,5],[101,7]]);
+console.log('all tests passed');
