@@ -20,6 +20,15 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - `index.html`, `style.css`: layout and styling
 
 
+## Python version
+The same maths is also written in plain Python (standard library only) in `python/`, which is easier to read and experiment with:
+- `pricing.py`: Black-Scholes price and Greeks
+- `monte_carlo.py`: Monte Carlo pricing with antithetic variates and GBM sample paths
+- `order_book.py`: limit order book with price-time priority
+- `test_quant.py`: run `python3 python/test_quant.py`
+
+The website still uses `math.js` because browsers cannot run Python.
+
 ## Model notes
 Black-Scholes assumes no dividends, constant volatility and a constant risk-free rate. Theta is per calendar day, vega per 1% volatility, rho per 1% rate.
 
