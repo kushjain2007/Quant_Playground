@@ -19,11 +19,8 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - `app.js`: UI wiring
 - `index.html`, `style.css`: layout and styling
 
-## Deploy on GitHub Pages
-Push to a repo, then Settings > Pages > deploy from the `main` branch root.
 
 ## Model notes
 Black-Scholes assumes no dividends, constant volatility and a constant risk-free rate. Theta is per calendar day, vega per 1% volatility, rho per 1% rate.
 
-## Author
-Designed and built by [Kush Jain](https://github.com/kushjain2007) as a hands-on project to learn derivatives pricing, Monte Carlo methods and market microstructure by implementing them from scratch.
+
